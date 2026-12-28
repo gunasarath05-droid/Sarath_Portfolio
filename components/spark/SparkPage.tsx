@@ -116,6 +116,7 @@ export default function SparkPage() {
           <h2>The ball is in your court.</h2>
           <Magnet strength={0.12}><a className="mail" href={`mailto:${me.email}`}>{me.email}</a></Magnet>
           <p className="links">
+            <a href={`tel:${me.phone.replaceAll(' ', '')}`}>{me.phone}</a>
             <a href={me.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
             <a href={me.github} target="_blank" rel="noreferrer">GitHub</a>
             <a href="/" onClick={back}>See the other designs</a>

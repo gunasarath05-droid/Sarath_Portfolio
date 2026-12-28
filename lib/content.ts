@@ -6,6 +6,7 @@ export const me = {
   role: 'Full stack web developer',
   city: 'Chennai',
   email: 'gunasarath2@gmail.com',
+  phone: '+91 90426 64495',
   linkedin: 'https://linkedin.com/in/sarath-g-48030a326',
   github: 'https://github.com/gunasarath05-droid',
   summary:

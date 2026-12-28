@@ -111,6 +111,7 @@ export default function LiquidPage() {
           <p>Tell me what you want to build.</p>
           <a className="mail" href={`mailto:${me.email}`}>{me.email}</a>
           <p className="links">
+            <a href={`tel:${me.phone.replaceAll(' ', '')}`}>{me.phone}</a>
             <a href={me.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
             <a href={me.github} target="_blank" rel="noreferrer">GitHub</a>
             <a href="/" onClick={back}>See the other designs</a>
