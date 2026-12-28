@@ -1,0 +1,88 @@
+.ink {
+  --paper: #dfe2d9; --ink: #182422; --wash: #53625d; --leaf: #cdb97c; --red: #a8202c; --night: #14243a; --flour: #f2efe6;
+  --pad: clamp(1.25rem, 5vw, 5.5rem);
+  background: var(--paper); color: var(--ink); overflow-x: clip; font-size: 1.125rem; line-height: 1.55;
+}
+.ink h1, .ink h2, .ink h3, .ink .mail { font-family: var(--f-arima), var(--f-tamil), serif; }
+.ink h2 { font-size: clamp(2.3rem, 4.6vw, 4.6rem); font-weight: 600; line-height: 1.04; letter-spacing: -.025em; text-wrap: balance; }
+.ink h3 { font-size: 1.5rem; font-weight: 650; line-height: 1.2; }
+.ink .stack { color: var(--wash); }
+
+.ink-nav { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; padding: 1.4rem var(--pad); }
+.ink-nav span { display: flex; gap: clamp(1rem, 2vw, 2rem); }
+.ink-nav a { text-decoration: none; padding: .4rem 0; }
+.ink a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+
+.ink-hero { position: relative; height: 100svh; min-height: 620px; overflow: hidden; }
+.ink-title { position: relative; padding: clamp(5rem, 12vh, 8rem) var(--pad) 0; }
+.ink-hero h1 { font-size: clamp(5rem, 16.5vw, 17rem); font-weight: 700; line-height: .95; letter-spacing: -.055em; margin-left: -.04em; white-space: nowrap; }
+.ink-title p { max-width: 36ch; font-size: clamp(1.15rem, 1.5vw, 1.5rem); line-height: 1.4; margin-top: .6rem; }
+
+.ink-about { padding: clamp(6rem, 18vh, 12rem) var(--pad); }
+.ink-about p { max-width: 24em; font-family: var(--f-arima), serif; font-size: clamp(1.7rem, 3.5vw, 3.4rem); line-height: 1.28; font-weight: 500; letter-spacing: -.015em; }
+
+.street { overflow: hidden; }
+.street-track { display: flex; height: 100svh; min-height: 640px; width: max-content; will-change: transform; }
+.street-intro { width: min(46vw, 640px); padding: 0 3rem 0 var(--pad); align-self: center; }
+.street-intro p { max-width: 32ch; margin-top: 1.2rem; }
+.stop { width: clamp(460px, 74svh, 720px); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 6svh; }
+.stop > div { padding: 0 2.5rem; margin-bottom: 1rem; min-height: 13.5rem; }
+.stop h3 { font-size: clamp(1.9rem, 2.7vw, 2.7rem); }
+.stop p { max-width: 34ch; font-size: 1.25rem; }
+.stop canvas { width: 100%; height: auto; display: block; }
+
+.ink-skills { display: grid; grid-template-columns: minmax(16rem, 1fr) 2fr; gap: clamp(2rem, 5vw, 5rem); padding: clamp(6rem, 18vh, 11rem) var(--pad); align-items: start; }
+.side p { max-width: 34ch; margin-top: 1.2rem; }
+.leaves { position: relative; display: grid; gap: .55rem; }
+/* The cord runs behind the strips and shows between them and through the holes. */
+.leaves::before, .leaves::after { content: ''; position: absolute; top: -2.2rem; bottom: -2.2rem; width: 3px; background: var(--red); }
+.leaves::before { left: calc(24% - 1.5px); }
+.leaves::after { left: calc(82% - 1.5px); }
+.leaf {
+  position: relative; z-index: 1; display: grid; grid-template-columns: 24% 1fr; align-items: center; min-height: 5rem; padding: .7rem 0; color: #2b210c;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 6px, rgba(92, 66, 16, .11) 6px 7px),
+    linear-gradient(90deg, #a98f4d, var(--leaf) 7%, #d9c88f 46%, var(--leaf) 90%, #9c8344);
+  clip-path: polygon(0 12%, 1.2% 0, 40% 3%, 99% 0, 100% 34%, 99.3% 90%, 97% 100%, 52% 97%, .8% 100%);
+  -webkit-mask: radial-gradient(circle at 24% 50%, transparent 7px, #000 7.6px) , radial-gradient(circle at 82% 50%, transparent 7px, #000 7.6px);
+  mask: radial-gradient(circle at 24% 50%, transparent 7px, #000 7.6px), radial-gradient(circle at 82% 50%, transparent 7px, #000 7.6px);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.leaf h3 { padding: 0 1.4rem 0 1.5rem; font-size: 1.3rem; }
+.leaf p { padding: 0 20% 0 1.5rem; }
+
+.ink-jobs { padding: 0 var(--pad) clamp(5rem, 14vh, 9rem); }
+.ink-jobs > h2 { margin-bottom: clamp(2rem, 5vh, 3.5rem); }
+.ink-jobs article { display: grid; grid-template-columns: minmax(16rem, 1fr) 2fr; gap: clamp(1rem, 5vw, 5rem); padding: 2rem 0; }
+.ink-jobs header p { color: var(--wash); }
+.ink-jobs li { max-width: 60ch; padding-bottom: .7rem; }
+
+.ink-more { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); padding: 0 var(--pad) clamp(6rem, 18vh, 11rem); }
+.ink-more h2 { font-size: clamp(1.9rem, 3vw, 3rem); margin-bottom: 1.6rem; }
+.ink-more article { padding-bottom: 1.8rem; max-width: 34rem; }
+.ink-more h3 a { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+
+.ink-contact { position: relative; background: var(--night); color: var(--flour); min-height: 100svh; padding: clamp(4rem, 10vh, 7rem) var(--pad); display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; }
+.ink-contact :focus-visible { outline-color: var(--flour); }
+.kolam { width: min(100%, 82svh); display: block; margin: 0 auto; overflow: visible; }
+.kolam circle { fill: var(--flour); }
+.kolam path { fill: none; stroke: var(--flour); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; }
+.tamil { font-family: var(--f-tamil), sans-serif; font-size: 1.5rem; }
+.ink-contact h2 { font-size: clamp(2rem, 4vw, 4rem); margin: .3rem 0 1.4rem; }
+.mail { font-size: clamp(1.35rem, 3vw, 2.8rem); font-weight: 600; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: 1.6rem; }
+.links a { padding: .4rem 0; }
+
+@media (max-width: 899px) {
+  .street-track { flex-direction: column; width: auto; height: auto; transform: none; }
+  .street-intro { width: auto; padding: 0 var(--pad) 2rem; align-self: auto; }
+  .stop { width: 100%; padding: 2.5rem 0 0; }
+  .stop > div { padding: 0 var(--pad); min-height: 0; }
+  .ink-skills, .ink-jobs article, .ink-more { grid-template-columns: 1fr; }
+  .ink-skills { gap: 4rem; }
+  .leaf { grid-template-columns: 1fr; padding: .9rem 0; }
+  .leaves::before { left: calc(6% - 1.5px); } .leaves::after { left: calc(94% - 1.5px); }
+  .leaf { -webkit-mask-image: radial-gradient(circle at 6% 50%, transparent 5px, #000 5.6px), radial-gradient(circle at 94% 50%, transparent 5px, #000 5.6px); mask-image: radial-gradient(circle at 6% 50%, transparent 5px, #000 5.6px), radial-gradient(circle at 94% 50%, transparent 5px, #000 5.6px); }
+  .leaf h3, .leaf p { padding: 0 12%; }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) { .street { overflow-x: auto; } }

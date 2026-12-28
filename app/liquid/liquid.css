@@ -1,0 +1,71 @@
+html:has(.liq) { background: #cfdae8; }
+.liq {
+  --paper: #cfdae8; --ink: #0d1545; --soft: #46548a; --pad: clamp(1.25rem, 5vw, 5.5rem);
+  position: relative; background: var(--paper); color: var(--ink); font-size: 1.125rem; line-height: 1.55; overflow-x: clip;
+}
+.liq :focus-visible { outline-color: var(--ink); }
+.liq-stage { position: fixed; inset: 0; }
+.liq-stage canvas { display: block; width: 100%; height: 100%; }
+.liq main, .liq-end { position: relative; z-index: 1; }
+/* The fluid paints these words; the real text stays for screen readers and search. */
+.liq.is-wet [data-ink] { color: transparent; -webkit-user-select: none; user-select: none; }
+
+.liq h1, .liq h2, .liq .mail { font-family: var(--f-bodoni), Georgia, serif; font-style: italic; }
+.liq h1, .liq h2 { font-weight: 700; line-height: .95; letter-spacing: -.025em; }
+.liq h3 { font-size: 1.35rem; font-weight: 650; line-height: 1.2; }
+.liq .soft { color: var(--soft); }
+.liq a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+
+.liq-nav { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; padding: 1.4rem var(--pad); }
+.liq-nav span { display: flex; gap: clamp(1rem, 2vw, 2rem); }
+.liq-nav a { text-decoration: none; padding: .4rem 0; }
+
+.liq-hero { height: 100svh; min-height: 600px; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(6rem, 17vh, 11rem) var(--pad) clamp(1.5rem, 5vh, 3.5rem); }
+.liq-hero h1 { font-size: clamp(5rem, 22vw, 25rem); line-height: .9; white-space: nowrap; margin-left: -.02em; }
+.liq-hero > div { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; font-size: clamp(1.1rem, 1.4vw, 1.4rem); line-height: 1.4; }
+.liq-hero p { max-width: 30ch; }
+
+.liq-about { padding: clamp(5rem, 16vh, 10rem) var(--pad); display: flex; justify-content: flex-end; }
+.liq-about p { max-width: 25em; font-size: clamp(1.4rem, 2.3vw, 2.3rem); line-height: 1.32; font-weight: 500; }
+
+.liq-work article { min-height: 78svh; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--pad); }
+.liq-work h2 { font-size: clamp(3.6rem, 13.5vw, 15rem); }
+.liq-work article > div { max-width: 27rem; margin-top: 1.6rem; font-size: 1.25rem; }
+.liq-work article:nth-child(even) { align-items: flex-end; }
+.liq-work article:nth-child(even) h2 { text-align: right; }
+
+.liq-skills { padding: clamp(5rem, 16vh, 10rem) var(--pad); }
+.liq-skills h2, .liq-jobs h2 { font-size: clamp(2.6rem, 6.5vw, 6.8rem); margin-bottom: clamp(2.5rem, 7vh, 4.5rem); }
+.liq-skills ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.2rem clamp(1rem, 2.4vw, 2.6rem); }
+.liq-skills li { width: calc(11rem + var(--n) * 1.45rem); aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: #e6eefb; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.45; }
+.liq-skills li:nth-child(even) { margin-top: 3.5rem; }
+.liq-skills h3 { margin-bottom: .4rem; }
+.is-wet .liq-skills li, .is-wet .liq-end { background: none; }
+
+.liq-jobs { padding: clamp(3rem, 8vh, 6rem) var(--pad); }
+.liq-jobs article { display: grid; grid-template-columns: minmax(16rem, 1fr) 2fr; gap: clamp(1rem, 5vw, 5rem); padding-bottom: 3rem; }
+.liq-jobs li { max-width: 60ch; padding-bottom: .7rem; }
+.liq-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); padding: clamp(3rem, 8vh, 6rem) var(--pad) clamp(7rem, 20vh, 12rem); }
+.liq-pair h2 { font-size: clamp(2.2rem, 3.8vw, 4rem); margin-bottom: 2rem; }
+.liq-pair article { padding-bottom: 1.8rem; max-width: 34rem; }
+.liq-pair h3 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+
+.liq-end { min-height: 100svh; background: var(--ink); color: #e6eefb; padding: clamp(8rem, 24vh, 14rem) var(--pad) clamp(2rem, 6vh, 4rem); display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; }
+.liq-end :focus-visible { outline-color: #e6eefb; }
+.liq-end h2 { font-size: clamp(3.2rem, 10vw, 11rem); max-width: 8em; }
+.liq-end p { font-size: 1.25rem; }
+.liq .mail { display: inline-block; font-size: clamp(1.5rem, 3.6vw, 3.6rem); font-weight: 600; margin-top: .3rem; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+.liq-end .links { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: 1.4rem; font-size: 1.125rem; }
+.liq-end .links a { padding: .4rem 0; }
+
+@media (max-width: 899px) {
+  .liq-hero h1 { font-size: 23vw; }
+  .liq-hero > div { flex-direction: column; align-items: flex-start; gap: .6rem; }
+  .liq-work article { min-height: 62svh; }
+  .liq-work h2 { font-size: 15.5vw; }
+  .liq-skills ul { gap: .4rem; }
+  .liq-skills li { width: calc(9.8rem + var(--n) * 1.3rem); }
+  .liq-skills li:nth-child(even) { margin-top: 0; align-self: flex-end; }
+  .liq-jobs article, .liq-pair { grid-template-columns: 1fr; }
+}
+.liq:not(.is-wet) .hint { visibility: hidden; }
