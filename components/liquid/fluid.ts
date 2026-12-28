@@ -116,6 +116,8 @@ export function createFluid(canvas: HTMLCanvasElement, root: HTMLElement) {
     }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
+  // Ink is measured against the window's height, so narrow windows need smaller drops.
+  const fit = () => Math.min(1, Math.max(0.4, asp / 1.3));
   const splat = (p: Pair, x: number, y: number, add: number[], r: number) => { run('splat', p.b, { t: p.a.t }, { at: [x, y], add, r }); swap(p); };
 
   const words = [...root.querySelectorAll<HTMLElement>('[data-ink] span')].map((el) => {
@@ -193,8 +195,9 @@ export function createFluid(canvas: HTMLCanvasElement, root: HTMLElement) {
   const drop = (e: MouseEvent) => {
     if ((e.target as HTMLElement).closest('a')) return;
     const x = e.clientX / W, y = 1 - e.clientY / H;
-    splat(dye, x, y, [0.1, 1.5, 0], 0.05);
-    for (let i = 0; i < 6; i++) { const g = (i / 6) * 6.283 + 0.4; splat(vel, x + Math.cos(g) * 0.03 / asp, y + Math.sin(g) * 0.03, [Math.cos(g) * 0.55, Math.sin(g) * 0.55, 0], 0.035); }
+    const f = fit();
+    splat(dye, x, y, [0.1, 1.5, 0], 0.05 * f);
+    for (let i = 0; i < 6; i++) { const g = (i / 6) * 6.283 + 0.4; splat(vel, x + Math.cos(g) * 0.03 * f / asp, y + Math.sin(g) * 0.03 * f, [Math.cos(g) * 0.55 * f, Math.sin(g) * 0.55 * f, 0], 0.035 * f); }
   };
 
   const frame = (sec: number) => {
@@ -203,7 +206,8 @@ export function createFluid(canvas: HTMLCanvasElement, root: HTMLElement) {
     if (!born) {
       // Opening: the name arrives as three drops that swirl, then gather into letters.
       born = sec;
-      [[0.2, 0.62], [0.48, 0.7], [0.72, 0.58]].forEach(([x, y], i) => { splat(dye, x, y, [0.9, 0.5, 0], 0.1); splat(vel, x, y + 0.05, [i % 2 ? -1.6 : 1.6, i - 1, 0], 0.12); });
+      const f = fit(), up = f < 1 ? 0.12 : 0; // the name sits higher on a phone
+      [[0.2, 0.62], [0.48, 0.7], [0.72, 0.58]].forEach(([x, y], i) => { splat(dye, x, y + up, [0.9, 0.5, 0], 0.1 * f); splat(vel, x, y + up + 0.05 * f, [(i % 2 ? -1.6 : 1.6) * f, (i - 1) * f, 0], 0.12 * f); });
     }
     const now = scrollY, shift = (now - scroll) / H;
     if (now !== scroll) { scroll = now; dirty = true; }
@@ -213,8 +217,8 @@ export function createFluid(canvas: HTMLCanvasElement, root: HTMLElement) {
     run('flow', vel.b, { v: vel.a.t }, { shift: s, time: sec }); swap(vel);
     if (fx || fy) {
       const c = 9, l = Math.hypot(fx, fy) * c, k = l > 1.7 ? 1.7 / l : 1;
-      splat(vel, mx, my, [fx * c * k, fy * c * k, 0], 0.062);
-      splat(dye, mx, my, [0, Math.min(0.09, l * 0.05), 0], 0.03);
+      splat(vel, mx, my, [fx * c * k, fy * c * k, 0], 0.062 * fit());
+      splat(dye, mx, my, [0, Math.min(0.09, l * 0.05), 0], 0.03 * fit());
       fx = fy = 0;
     }
     run('curl', crl, { v: vel.a.t });
